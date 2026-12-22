@@ -100,11 +100,12 @@ function format(desc) {
 }
 
 /* ---------- versões menores das imagens ----------
-   O WordPress guarda cópias reduzidas de cada imagem. Se a cópia não existir, volta para a original. */
-const WP = /\/wp-content\/uploads\/.+\.(png|jpe?g|webp)$/i;
-const thumb = (url, n) => WP.test(url || '') && !/-\d+x\d+\.\w+$/.test(url) ? url.replace(/(\.\w+)$/, `-${n}x${n}$1`) : url;
-const bannerSet = url => WP.test(url || '') && /1920x839/.test(url)
-  ? [[600, 262], [768, 336], [1024, 447], [1536, 671]].map(([w, h]) => `${url.replace(/(\.\w+)$/, `-${w}x${h}$1`)} ${w}w`).join(', ') + `, ${url} 1920w` : '';
+   As fotos de assets/fotos têm cópias reduzidas (nome-300.webp, nome-700.webp). Imagens enviadas
+   pelo admin não têm cópia e usam a original. Se uma cópia faltar, volta para a original. */
+const LOCAL = /^assets\/fotos\/.+\.webp$/;
+const small = (url, n) => url.replace(/\.webp$/, `-${n}.webp`);
+const thumb = (url, n) => LOCAL.test(url || '') ? small(url, n) : url;
+const bannerSet = url => /^assets\/fotos\/banners\//.test(url || '') ? `${small(url, 700)} 700w, ${small(url, 1100)} 1100w, ${url} 1600w` : '';
 addEventListener('error', e => {
   const i = e.target;
   if (i.tagName !== 'IMG' || !i.dataset.full) return;
@@ -262,7 +263,7 @@ if (headerSlot) {
 <header class="header" id="header">
   <div class="wrap">
     <a class="logo" href="index.html" aria-label="FeFER, página inicial">
-      <img src="https://feferferramentas.com.br/wp-content/uploads/2023/06/Logo-4cm-completa.png" alt="FeFER Ferramentas para Usinagem" width="236" height="94">
+      <img src="assets/fotos/logo-fefer.webp" alt="FeFER Ferramentas para Usinagem" width="236" height="94">
     </a>
     <nav class="nav" aria-label="Principal">${navLinks}</nav>
     ${searchForm('O que você procura?')}

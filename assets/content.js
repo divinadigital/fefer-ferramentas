@@ -16,43 +16,43 @@ window.FEFER_SITE = {
  "categorias": {
   "abrasivos": {
    "nome": "Abrasivos",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-92.png"
+   "img": "assets/fotos/categorias/abrasivos.webp"
   },
   "afiadoras": {
    "nome": "Afiadoras",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/03/Design-sem-nome-99.png"
+   "img": "assets/fotos/categorias/afiadoras.webp"
   },
   "fixacao": {
    "nome": "Fixação",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-91.png"
+   "img": "assets/fotos/categorias/fixacao.webp"
   },
   "fresamento": {
    "nome": "Fresamento",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-89.png"
+   "img": "assets/fotos/categorias/fresamento.webp"
   },
   "furacao": {
    "nome": "Furação",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-90.png"
+   "img": "assets/fotos/categorias/furacao.webp"
   },
   "insertos": {
    "nome": "Insertos",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-93.png"
+   "img": "assets/fotos/categorias/insertos.webp"
   },
   "maquinas": {
    "nome": "Máquinas",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/06/Design-sem-nome-96.png"
+   "img": "assets/fotos/categorias/maquinas.webp"
   },
   "medicao": {
    "nome": "Medição",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/03/Design-sem-nome-2026-03-06T133351.765.png"
+   "img": "assets/fotos/categorias/medicao.webp"
   },
   "parafusos": {
    "nome": "Parafusos",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/03/Design-sem-nome-98.png"
+   "img": "assets/fotos/categorias/parafusos.webp"
   },
   "rosqueamento": {
    "nome": "Rosqueamento",
-   "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Design-sem-nome-94.png"
+   "img": "assets/fotos/categorias/rosqueamento.webp"
   }
  },
  "inicio": {
@@ -61,19 +61,19 @@ window.FEFER_SITE = {
   "texto": "Fixação, fresamento, furação, medição e máquinas das marcas que o chão de fábrica confia, com suporte técnico de quem entende de usinagem.",
   "banners": [
    {
-    "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Banner-3-1920x839-1.png",
+    "img": "assets/fotos/banners/catalogo-completo.webp",
     "link": "catalogo.html",
     "alt": "Catálogo completo: confira todos os produtos e especificações",
     "titulo": "Catálogo completo"
    },
    {
-    "img": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Banner-2-1920x839_.png",
+    "img": "assets/fotos/banners/linha-completa.webp",
     "link": "catalogo.html",
     "alt": "Confira nossa linha completa de produtos de alta precisão para usinagem",
     "titulo": "Linha completa"
    },
    {
-    "img": "https://feferferramentas.com.br/wp-content/uploads/2026/01/Banner-1920x839-1.png",
+    "img": "assets/fotos/banners/fresas-em-metal-duro.webp",
     "link": "catalogo.html?cat=fresamento",
     "alt": "Fresas em metal duro, precisão em cada execução",
     "titulo": "Fresas em metal duro"
@@ -166,23 +166,23 @@ window.FEFER_SITE = {
    "Para nós, cada ferramenta representa produtividade, parceria e uma visão de longo prazo construída junto com quem faz a indústria acontecer.",
    "Seguimos em constante movimento, atentos às transformações do mercado, investindo em conhecimento, inovação e novos projetos. Estamos sempre em busca de atualização e novidades que fortaleçam ainda mais a nossa conexão com a indústria e preparem o caminho para os próximos passos dessa história."
   ],
-  "foto": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Screenshot_33.png",
+  "foto": "assets/fotos/sobre/foto.webp",
   "recorte": "assets/sobre-recorte.webp",
   "diferenciais": [
    {
     "titulo": "Análise técnica",
     "texto": "Entendemos a aplicação, o material e o processo para indicar a solução mais eficiente para cada tipo de usinagem.",
-    "icone": "https://feferferramentas.com.br/wp-content/uploads/2026/01/Design-sem-nome-72-Photoroom.png"
+    "icone": "assets/fotos/sobre/analise-tecnica.webp"
    },
    {
     "titulo": "Seleção de ferramentas",
     "texto": "Trabalhamos com ferramentas criteriosamente selecionadas para garantir precisão, desempenho e maior vida útil.",
-    "icone": "https://feferferramentas.com.br/wp-content/uploads/2026/01/Design-sem-nome-73-Photoroom.png"
+    "icone": "assets/fotos/sobre/selecao-de-ferramentas.webp"
    },
    {
     "titulo": "Suporte especializado",
     "texto": "Nossa equipe oferece orientação técnica contínua, garantindo segurança, confiabilidade e produtividade no processo.",
-    "icone": "https://feferferramentas.com.br/wp-content/uploads/2026/01/Design-sem-nome-74-Photoroom.png"
+    "icone": "assets/fotos/sobre/suporte-especializado.webp"
    }
   ]
  },

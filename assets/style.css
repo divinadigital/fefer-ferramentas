@@ -107,7 +107,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem)}
 
 /* ============ HERO ============ */
 .hero{position:relative;background:var(--green-900);color:#fff;overflow:hidden;padding:clamp(56px,8vw,96px) 0 clamp(80px,9vw,120px)}
-.hero-bg{position:absolute;inset:-10% 0;background:url(https://feferferramentas.com.br/wp-content/uploads/2025/03/Design-sem-nome-2.png) center/cover;opacity:.16;filter:grayscale(1) contrast(1.1);will-change:transform}
+.hero-bg{position:absolute;inset:-10% 0;background:url(fotos/fundo-usinagem.webp) center/cover;opacity:.16;filter:grayscale(1) contrast(1.1);will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 80% at 15% 20%,rgba(34,164,71,.45),transparent 60%),
   radial-gradient(50% 70% at 95% 90%,rgba(247,181,0,.18),transparent 60%);z-index:1}
@@ -196,7 +196,7 @@ h2{font-size:clamp(2.4rem,5vw,4.2rem)}
 
 /* ============ STATEMENT (scroll reveal) ============ */
 .statement{position:relative;background:var(--ink);color:#fff;overflow:hidden}
-.statement .bg{position:absolute;inset:-15% 0;background:url(https://feferferramentas.com.br/wp-content/uploads/2025/03/Design-sem-nome-2.png) center/cover;opacity:.32;will-change:transform}
+.statement .bg{position:absolute;inset:-15% 0;background:url(fotos/fundo-usinagem.webp) center/cover;opacity:.32;will-change:transform}
 .statement::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,20,16,.95) 30%,rgba(12,20,16,.55))}
 .statement .wrap{position:relative;z-index:2;padding:clamp(90px,12vw,170px) 0}
 .statement p{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2rem,4.6vw,4rem);line-height:1.02;max-width:1050px}

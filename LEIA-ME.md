@@ -19,6 +19,7 @@ python server.py
 | `admin.html` | Página de administração. |
 | `server.py` | Servidor para uso no computador (salva as alterações do admin). |
 | `api.php` | Mesma função do `server.py`, para hospedagem com PHP. |
+| `assets/fotos/` | Fotos dos produtos, categorias, banners e logo. Os arquivos terminados em `-300`, `-700` e `-1100` são cópias menores usadas no celular: não apague. |
 | `404.html` | Página mostrada quando o link não existe. |
 | `gerar-sitemap.py` | Atualiza `sitemap.xml` e `robots.txt`, que ajudam o Google a achar os produtos. |
 | `config/admin.json` | Senha do admin (criptografada). Não apague. |
