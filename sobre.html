@@ -5,12 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre a FeFER | Ferramentas para Usinagem</title>
 <meta name="description" content="Somos apaixonados por usinagem de alta qualidade. A FeFER atua em todo o estado de Santa Catarina com ferramentas selecionadas e suporte técnico especializado.">
+<meta name="theme-color" content="#06301a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="FeFER Ferramentas para Usinagem">
+<meta property="og:title" content="Sobre a FeFER | Ferramentas para Usinagem">
+<meta property="og:description" content="Somos apaixonados por usinagem de alta qualidade. A FeFER atua em todo o estado de Santa Catarina com ferramentas selecionadas e suporte técnico especializado.">
+<meta property="og:image" content="https://divinadigital.github.io/fefer-ferramentas/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/pages.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://feferferramentas.com.br">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.FEFER)document.documentElement.classList.remove('js')},5000)</script>
 </head>
 <body data-page="sobre">
 <div id="site-header"></div>
@@ -20,8 +33,8 @@
   <span class="ghost" aria-hidden="true">FeFER</span>
   <div class="wrap">
     <nav class="crumbs" aria-label="Você está em" data-reveal><a href="index.html">Início</a><span aria-hidden="true">/</span><span>Sobre</span></nav>
-    <h1 id="title"></h1>
-    <p class="lead" data-reveal id="sub"></p>
+    <h1 id="title" data-split>Levamos <span class="hl">confiança</span> para quem produz</h1>
+    <p class="lead" data-reveal id="sub">Muito mais do que ferramentas: parceria, conhecimento técnico e compromisso com a performance da indústria catarinense.</p>
   </div>
 </section>
 
@@ -96,12 +109,12 @@
 const F = window.FEFER, reduce = F.reduce, S = F.SITE, A = S.sobre || {};
 const $ = id => document.getElementById(id);
 
-$('title').innerHTML = F.mark(A.titulo); $('title').setAttribute('data-split', '');
+$('title').innerHTML = F.mark(A.titulo);
 $('sub').textContent = A.subtitulo || '';
 $('photoBg').src = A.foto || ''; $('photoCut').src = A.recorte || A.foto || '';
 $('paras').innerHTML = (A.paragrafos || []).map(t => `<p data-reveal>${F.esc(t)}</p>`).join('');
 $('values').innerHTML = (A.diferenciais || []).map(d => `<article class="value" data-reveal>
-  <div class="ico"><img src="${F.esc(d.icone)}" alt=""></div>
+  <div class="ico"><img src="${F.esc(d.icone)}" alt="" width="58" height="58" loading="lazy"></div>
   <h3>${F.esc(d.titulo)}</h3><p>${F.esc(d.texto)}</p></article>`).join('');
 $('logoTrack').innerHTML = (S.marcas?.logos || []).map(l => `<div class="logo-item"><img src="${F.esc(l.logo)}" alt="${F.esc(l.nome)}" loading="lazy"></div>`).join('').repeat(4);
 const words = ['Análise técnica', 'Seleção', 'Suporte', 'Parceria', 'Santa Catarina'];
@@ -111,14 +124,20 @@ document.querySelector('.band .row').innerHTML = Array(6).fill(words.map(t => `<
 const big = $('big');
 big.innerHTML = (A.destaque || '').split(/\s+/).map(w => `<span class="w${/\*/.test(w) ? ' y' : ''}">${F.esc(w.replace(/\*/g, ''))}</span>`).join(' ');
 const ws = [...big.querySelectorAll('.w')];
-const row =document.querySelector('.band .row');
-let pos = 0;
+const row = document.querySelector('.band .row');
+let pos = 0, w = 0, bandOn = false, bigOn = false;
+const measure = () => w = row.scrollWidth / 6;
+measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+/* cada animação só trabalha quando está na tela */
+new IntersectionObserver(l => bigOn = l[0].isIntersecting, { rootMargin:'80px' }).observe(big);
+new IntersectionObserver(l => bandOn = l[0].isIntersecting, { rootMargin:'80px' }).observe(row.parentElement);
 function frame() {
-  const r = big.getBoundingClientRect(), vh = innerHeight;
-  const lit = Math.min(1, Math.max(0, (vh * .8 - r.top) / (vh * .5))) * ws.length;
-  ws.forEach((w, i) => w.style.opacity = i < lit ? 1 : .15);
-  pos -= .6; const w = row.scrollWidth / 6; if (pos <= -w) pos += w;
-  row.style.transform = `translate3d(${pos}px,0,0)`;
+  if (bigOn) {
+    const r = big.getBoundingClientRect(), vh = innerHeight;
+    const lit = Math.min(1, Math.max(0, (vh * .95 - r.top) / (vh * .5))) * ws.length;
+    ws.forEach((x, i) => x.style.opacity = i < lit ? 1 : .28);
+  }
+  if (bandOn) { pos -= .6; if (pos <= -w) pos += w; row.style.transform = `translate3d(${pos}px,0,0)`; }
   requestAnimationFrame(frame);
 }
 if (!reduce) requestAnimationFrame(frame); else ws.forEach(w => w.style.opacity = 1);

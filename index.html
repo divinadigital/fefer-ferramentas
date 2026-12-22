@@ -3,14 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FeFER Ferramentas para Usinagem</title>
+<title>FeFER | Ferramentas para Usinagem em Criciúma e Santa Catarina</title>
 <meta name="description" content="FeFER: ferramentas de alta precisão para usinagem. Fixação, fresamento, furação, medição, rosqueamento, abrasivos e máquinas, com atendimento em toda Santa Catarina.">
+<meta name="theme-color" content="#06301a">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/icone-180.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="FeFER Ferramentas para Usinagem">
+<meta property="og:title" content="FeFER Ferramentas para Usinagem">
+<meta property="og:description" content="FeFER: ferramentas de alta precisão para usinagem. Fixação, fresamento, furação, medição, rosqueamento, abrasivos e máquinas, com atendimento em toda Santa Catarina.">
+<meta property="og:image" content="https://divinadigital.github.io/fefer-ferramentas/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/pages.css">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://feferferramentas.com.br">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.FEFER)document.documentElement.classList.remove('js')},5000)</script>
 </head>
 <body data-page="inicio">
 <div id="site-header"></div>
@@ -21,9 +34,9 @@
   <div class="hero-bg" id="heroBg"></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow" data-reveal id="heroEyebrow"></span>
-      <h1 id="heroTitle"></h1>
-      <p class="lead" data-reveal id="heroText"></p>
+      <span class="eyebrow" data-reveal id="heroEyebrow">Ferramentas para usinagem</span>
+      <h1 id="heroTitle" data-split>Precisão que <span class="hl">move</span> a sua produção</h1>
+      <p class="lead" data-reveal id="heroText">Fixação, fresamento, furação, medição e máquinas das marcas que o chão de fábrica confia, com suporte técnico de quem entende de usinagem.</p>
       <div class="hero-ctas" data-reveal>
         <a class="btn btn--solid" data-fill href="catalogo.html">Acessar catálogo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--ghost-light" data-fill="y" id="heroWa" href="#" target="_blank" rel="noopener">Falar com especialista</a>
@@ -74,7 +87,7 @@
       </div>
       <div class="chips" id="chips" data-reveal role="group" aria-label="Filtrar destaques por categoria"></div>
     </div>
-    <div class="products" id="products"></div>
+    <div class="products rail" id="products"></div>
     <div class="center"><a class="btn btn--dark" data-fill href="catalogo.html">Ver todos os itens <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
@@ -134,7 +147,6 @@ const $ = id => document.getElementById(id);
 /* ---------- Hero ---------- */
 $('heroEyebrow').textContent = H.chamada || '';
 $('heroTitle').innerHTML = F.mark(H.titulo);
-$('heroTitle').setAttribute('data-split', '');
 $('heroText').textContent = H.texto || '';
 $('heroWa').href = F.wa('Olá! Gostaria de falar com um especialista.');
 $('stCats').dataset.count = Object.keys(F.CATS).length;
@@ -146,7 +158,7 @@ $('stBrands').dataset.count = (S.marcas?.nomes || []).length;
 $('cats').innerHTML = Object.entries(S.categorias || {}).map(([s, c]) => {
   const q = F.countByCat[s] || 0;
   return `<a class="cat" data-reveal href="${F.catUrl(s)}">
-    <div class="ring"><img src="${F.esc(c.img)}" alt="" loading="lazy"></div>
+    <div class="ring"><img src="${F.esc(F.thumb(c.img, 300))}" data-full="${F.esc(c.img)}" alt="" width="132" height="132" loading="lazy" decoding="async"></div>
     <h3>${F.esc(c.nome)}</h3><small>${q} ${q === 1 ? 'item' : 'itens'}</small>
   </a>`;
 }).join('');
@@ -163,6 +175,7 @@ document.querySelectorAll('#chips .chip').forEach((ch, _, all) => ch.addEventLis
   const cat = ch.dataset.cat, prods = [...grid.children];
   const show = prods.filter(p => cat === 'todos' || p.dataset.cat === cat);
   prods.forEach(p => p.classList.toggle('hide', !show.includes(p)));
+  grid.scrollTo({ left:0 });
   if (M && !reduce) M.animate(show, { opacity:[0,1], y:[24,0], scale:[.96,1] }, { delay:M.stagger(.05), duration:.55, ease });
 }));
 
@@ -179,15 +192,16 @@ const ICONS = [
   '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
 ];
 $('why').innerHTML = (H.diferenciais || []).map((d, i) => `<article class="why-card" data-reveal>
-  <span class="n">0${i + 1}</span>
   <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">${ICONS[i % ICONS.length]}</svg></div>
   <h3>${F.esc(d.titulo)}</h3><p>${F.esc(d.texto)}</p></article>`).join('');
 
 /* ---------- Marcas ---------- */
 const logos = (S.marcas?.logos || []).map(l => `<div class="logo-item"><img src="${F.esc(l.logo)}" alt="${F.esc(l.nome)}" loading="lazy" decoding="async"></div>`).join('');
 $('logoTrack').innerHTML = logos.repeat(4);
-const names = (S.marcas?.nomes || []).map(b => `<a class="name-item" href="catalogo.html?q=${encodeURIComponent(b)}">${F.esc(b)}</a>`).join('');
-$('nameTrack').innerHTML = names + names;
+/* só vira link a marca que tem produto no catálogo; assim ninguém cai numa busca vazia */
+const names = (S.marcas?.nomes || []).map(b => F.search(b).length
+  ? `<a class="name-item" href="catalogo.html?q=${encodeURIComponent(b)}">${F.esc(b)}</a>` : `<span class="name-item">${F.esc(b)}</span>`).join('');
+$('nameTrack').innerHTML = names + names.replace(/<a /g, '<a tabindex="-1" aria-hidden="true" ');
 
 /* ---------- Faixas de texto ---------- */
 const bandWords = [Object.values(F.CATS).filter(n => n !== 'Insertos').slice(0, 7), ['Precisão','Eficiência','Suporte técnico','Qualidade','Usinagem']];
@@ -200,10 +214,10 @@ document.querySelectorAll('.band .row').forEach((r, i) => r.innerHTML = Array(6)
 const B = H.banners || [];
 const deck = $('deck'), tabsBox = $('deckTabs');
 deck.innerHTML = B.map((b, i) => `<a class="deck-card" href="${F.esc(b.link)}" aria-label="${F.esc(b.alt)}" draggable="false">
-  <img src="${F.esc(b.img)}" alt="${F.esc(b.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" draggable="false">
+  <img src="${F.esc(b.img)}" srcset="${F.esc(F.bannerSet(b.img))}" sizes="(max-width:1080px) 92vw, 620px" data-full="${F.esc(b.img)}" alt="${F.esc(b.alt)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async" draggable="false">
   <span class="deck-shine" aria-hidden="true"></span></a>`).join('');
 tabsBox.innerHTML = B.map((b, i) => `<button class="deck-tab" role="tab" aria-selected="${i === 0}" type="button">
-  <span class="deck-num">0${i + 1}</span><span class="deck-lbl">${F.esc(b.titulo || 'Destaque ' + (i + 1))}</span><i class="deck-bar"><b></b></i></button>`).join('');
+  <span class="deck-lbl">${F.esc(b.titulo || 'Destaque ' + (i + 1))}</span><i class="deck-bar"><b></b></i></button>`).join('');
 const cards = [...deck.children], tabs = [...tabsBox.children], N = cards.length;
 let cur = 0, timer, prog, paused = false, busy = false;
 const DUR = 6;
@@ -276,23 +290,32 @@ go(0);
 
 /* ---------- Rolagem: parallax, faixas com velocidade, compromisso ---------- */
 const rows = [...document.querySelectorAll('.band .row')], pos = rows.map(() => 0);
+/* larguras medidas uma vez só, e cada parte só trabalha quando está na tela */
+let widths = []; const measure = () => widths = rows.map(r => r.scrollWidth / 6);
+measure(); addEventListener('resize', measure); document.fonts && document.fonts.ready.then(measure);
+const seen = new Set(), io = new IntersectionObserver(l => l.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)), { rootMargin:'80px' });
 let lastY = scrollY, vel = 0;
-const heroBg = $('heroBg'), stBg = $('stBg'), stSec = $('statement');
+const heroBg = $('heroBg'), stBg = $('stBg'), stSec = $('statement'), hero = document.querySelector('.hero');
+[...rows.map(r => r.parentElement), stSec, hero].forEach(e => io.observe(e));
 function frame() {
   const y = scrollY, dy = y - lastY; lastY = y;
   vel += (dy - vel) * .12;
   rows.forEach((r, i) => {
+    if (!seen.has(r.parentElement)) return;
     const dir = +r.dataset.velocity;
     pos[i] -= dir * (0.5 + Math.min(Math.abs(vel) * .3, 12)) * (vel < -0.5 ? -1 : 1);
-    const w = r.scrollWidth / 6;
+    const w = widths[i];
     if (pos[i] <= -w) pos[i] += w; if (pos[i] > 0) pos[i] -= w;
     r.style.transform = `translate3d(${pos[i]}px,0,0)`;
   });
-  heroBg.style.transform = `translate3d(0,${y * .25}px,0) scale(1.05)`;
-  const sr = stSec.getBoundingClientRect(), vh = innerHeight;
-  stBg.style.transform = `translate3d(0,${(sr.top - vh / 2) * -.18}px,0)`;
-  const lit = Math.min(1, Math.max(0, (vh * .85 - sr.top) / (sr.height * .9))) * words.length * 1.15;
-  words.forEach((w, i) => w.style.opacity = i < lit ? 1 : .14);
+  if (seen.has(hero)) heroBg.style.transform = `translate3d(0,${y * .25}px,0) scale(1.05)`;
+  if (seen.has(stSec)) {
+    const sr = stSec.getBoundingClientRect(), vh = innerHeight;
+    stBg.style.transform = `translate3d(0,${(sr.top - vh / 2) * -.18}px,0)`;
+    /* a frase termina de acender quando chega ao meio da tela, a tempo de ser lida */
+    const lit = Math.min(1, Math.max(0, (vh * .85 - sr.top) / (vh * .55))) * words.length;
+    words.forEach((w, i) => w.style.opacity = i < lit ? 1 : .25);
+  }
   requestAnimationFrame(frame);
 }
 if (!reduce) requestAnimationFrame(frame); else words.forEach(w => w.style.opacity = 1);

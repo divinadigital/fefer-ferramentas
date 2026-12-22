@@ -167,7 +167,7 @@ window.FEFER_SITE = {
    "Seguimos em constante movimento, atentos às transformações do mercado, investindo em conhecimento, inovação e novos projetos. Estamos sempre em busca de atualização e novidades que fortaleçam ainda mais a nossa conexão com a indústria e preparem o caminho para os próximos passos dessa história."
   ],
   "foto": "https://feferferramentas.com.br/wp-content/uploads/2026/02/Screenshot_33.png",
-  "recorte": "assets/sobre-recorte.png",
+  "recorte": "assets/sobre-recorte.webp",
   "diferenciais": [
    {
     "titulo": "Análise técnica",

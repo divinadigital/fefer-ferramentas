@@ -10,7 +10,8 @@ Uso:
 
 Senha inicial do admin: fefer2026  (troque na aba "Segurança" do admin)
 """
-import base64, hashlib, hmac, json, os, re, secrets, sys, time
+import base64, hashlib, hmac, json, os, posixpath, re, secrets, sys, time
+from urllib.parse import unquote
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -72,12 +73,15 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()
 
-    def do_GET(self):
-        caminho = self.path.split('?')[0].lower()
-        if caminho.startswith(BLOQUEADOS):
+    def send_head(self):
+        # vale para GET e HEAD; decodifica e resolve "..", "//" e "\\" antes de comparar,
+        # para que /%63onfig ou /assets/../config não escapem do bloqueio
+        caminho = unquote(self.path.split('?')[0].split('#')[0]).replace('\\', '/').lower()
+        caminho = '/' + posixpath.normpath(caminho).lstrip('/')
+        if caminho.startswith(BLOQUEADOS) or '/.' in caminho or ':' in caminho:
             self.send_error(404)
-            return
-        super().do_GET()
+            return None
+        return super().send_head()
 
     def responder(self, codigo, dados):
         corpo = json.dumps(dados, ensure_ascii=False).encode('utf-8')
@@ -174,4 +178,5 @@ if __name__ == '__main__':
     porta = int(sys.argv[1]) if len(sys.argv) > 1 else 5510
     ler_config()
     print(f'Site FeFER em http://localhost:{porta}   |   admin: http://localhost:{porta}/admin.html')
+    ThreadingHTTPServer.request_queue_size = 64   # aguenta várias abas abrindo ao mesmo tempo
     ThreadingHTTPServer(('127.0.0.1', porta), Handler).serve_forever()
